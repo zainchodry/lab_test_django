@@ -12,7 +12,7 @@ class RegisterForm(UserCreationForm):
     email = forms.CharField(label='Email', required=True, widget=forms.EmailInput(attrs={'class':'form-control'}))
     password1 = forms.CharField(label='Password', required = True, widget=forms.PasswordInput(attrs={'class':'form-control'}))
     password2 = forms.CharField(label='Confirm-Password', required = True, widget = forms.PasswordInput(attrs={'class':'form-control'}))
-    role = forms.ChoiceField(label='Select-Role', required=True, widget=forms.Select(attrs={'class':'form-control'}))
+    role = forms.ChoiceField(label='Select-Role', required=True, choices=Role_Choices, widget=forms.Select(attrs={'class':'form-control'}))
 
     class Meta:
         model = User

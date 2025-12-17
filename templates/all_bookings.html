@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}All Bookings{% endblock title %}
+
+{% block content %}
+<style>
+    .admin-container {
+        min-height: 100vh;
+        padding: 40px 20px;
+        background: #f8f9fa;
+    }
+
+    .admin-card {
+        max-width: 1100px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .admin-card h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .booking-row {
+        display: grid;
+        grid-template-columns: 2fr 2fr 1fr 3fr;
+        gap: 15px;
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background: #f1f3f5;
+        align-items: center;
+        transition: 0.3s ease;
+    }
+
+    .booking-row:hover {
+        background: #e9ecef;
+    }
+
+    .booking-patient,
+    .booking-test,
+    .booking-status {
+        font-weight: 500;
+        color: #222;
+    }
+
+    .booking-status {
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+
+    .status-approved {
+        color: #198754;
+    }
+
+    .status-rejected {
+        color: #dc3545;
+    }
+
+    .status-completed {
+        color: #0d6efd;
+    }
+
+    .status-pending {
+        color: #ffc107;
+    }
+
+    .action-buttons a {
+        margin-right: 8px;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 14px;
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .btn-approve {
+        background: #198754;
+    }
+
+    .btn-reject {
+        background: #dc3545;
+    }
+
+    .btn-complete {
+        background: #0d6efd;
+    }
+
+    .action-buttons a:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="admin-container">
+    <div class="admin-card">
+        <h2>All Bookings</h2>
+
+        {% for booking in bookings %}
+            <div class="booking-row">
+                <div class="booking-patient">
+                    {{ booking.patient }}
+                </div>
+
+                <div class="booking-test">
+                    {{ booking.lab_test.name }}
+                </div>
+
+                <div class="booking-status
+                    {% if booking.status == 'approved' %}status-approved
+                    {% elif booking.status == 'rejected' %}status-rejected
+                    {% elif booking.status == 'completed' %}status-completed
+                    {% else %}status-pending
+                    {% endif %}
+                ">
+                    {{ booking.status }}
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'update_status' booking.id 'approved' %}" class="btn-approve">
+                        Approve
+                    </a>
+                    <a href="{% url 'update_status' booking.id 'rejected' %}" class="btn-reject">
+                        Reject
+                    </a>
+                    <a href="{% url 'update_status' booking.id 'completed' %}" class="btn-complete">
+                        Complete
+                    </a>
+                
+                    {% if booking.status == 'approved' %}
+                        <a href="{% url 'upload_report' booking.id %}" class="btn btn-success" style="margin-left:5px;">
+                            Upload Report
+                        </a>
+                    {% endif %}
+                </div>
+                </div>
+        {% empty %}
+            <p class="text-center text-muted">No bookings found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

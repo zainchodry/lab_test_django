@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Test Report{% endblock title %}
+
+{% block content %}
+<style>
+    .view-report-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .view-report-card {
+        width: 100%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .view-report-card h2 {
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .remarks-box {
+        background: #f1f3f5;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 15px;
+        color: #444;
+        text-align: left;
+    }
+
+    .remarks-box span {
+        font-weight: 600;
+        color: #222;
+    }
+
+    .download-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="view-report-container">
+    <div class="view-report-card">
+        <h2>Test Report</h2>
+
+        <div class="remarks-box">
+            <span>Remarks:</span><br>
+            {{ report.remarks|default:"No remarks provided." }}
+        </div>
+
+        <a href="{{ report.report_file.url }}" download class="btn btn-success download-btn">
+            Download Report
+        </a>
+    </div>
+</div>
+{% endblock %}

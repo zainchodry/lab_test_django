@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock title %}
+
+{% block content %}
+<style>
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .register-card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .register-card .form-group label {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .register-card input {
+        border-radius: 6px;
+        padding: 10px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+
+    .login-text {
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+        <h2>Create Account</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for fm in form %}
+                <div class="form-group mb-3">
+                    {{ fm.label_tag }}
+                    {{ fm }}
+                    <small class="text-danger">{{ fm.errors|striptags }}</small>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary register-btn">
+                Register
+            </button>
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="{% url 'login' %}" class="btn btn-link">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

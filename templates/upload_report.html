@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Upload Report{% endblock title %}
+
+{% block content %}
+<style>
+    .report-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .report-card {
+        width: 100%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .report-card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .report-info {
+        background: #f1f3f5;
+        padding: 12px 15px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        font-size: 15px;
+        color: #444;
+    }
+
+    .report-info span {
+        font-weight: 600;
+        color: #222;
+    }
+
+    .report-card input,
+    .report-card textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .upload-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-card">
+        <h2>Upload Test Report</h2>
+
+        <div class="report-info">
+            Patient: <span>{{ booking.patient }}</span>
+        </div>
+
+        <div class="report-info">
+            Test: <span>{{ booking.lab_test.name }}</span>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for fm in form %}
+                <div class="form-group mb-3">
+                    {{ fm.label_tag }}
+                    {{ fm }}
+                    <small class="text-danger">{{ fm.errors|striptags }}</small>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary upload-btn">
+                Upload Report
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

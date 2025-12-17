@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Book Lab Test{% endblock title %}
+
+{% block content %}
+<style>
+    .booking-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .booking-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .booking-card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .booking-card .form-group {
+        margin-bottom: 15px;
+    }
+
+    .booking-card input,
+    .booking-card select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .book-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="booking-container">
+    <div class="booking-card">
+        <h2>Book Lab Test</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for fm in form %}
+                <div class="form-group">
+                    {{ fm.label_tag }}
+                    {{ fm }}
+                    <small class="text-danger">{{ fm.errors|striptags }}</small>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary book-btn">
+                Book Test
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

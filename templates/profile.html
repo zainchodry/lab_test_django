@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock title %}
+
+{% block content %}
+<style>
+    .profile-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .profile-card h2 {
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .profile-info {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .profile-info span {
+        font-weight: 600;
+        color: #222;
+    }
+
+    .logout-btn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <h2>User Profile</h2>
+
+        <p class="profile-info">
+            Username: <span>{{ request.user.username }}</span>
+        </p>
+
+        <p class="profile-info">
+            Role: <span>{{ request.user.role }}</span>
+        </p>
+
+        <a href="{% url 'logout' %}" class="btn btn-danger logout-btn">
+            Logout
+        </a>
+    </div>
+</div>
+{% endblock %}
